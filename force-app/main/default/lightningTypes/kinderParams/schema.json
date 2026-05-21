@@ -1,0 +1,5 @@
+{
+    "title": "Kinder Params",
+    "description": "Kindergarten search parameters (sido and sgg codes)",
+    "lightning:type": "@apexClassType/c__KindergartenSearchAction$KinderParams"
+}

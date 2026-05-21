@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiFunction xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Searches kindergartens by region. Use when a user asks about kindergartens in a specific area. Extract sido code and sgg code from the user's message.</description>
+    <invocationTarget>KindergartenSearchAction</invocationTarget>
+    <invocationTargetType>apex</invocationTargetType>
+    <isConfirmationRequired>false</isConfirmationRequired>
+    <isIncludeInProgressIndicator>false</isIncludeInProgressIndicator>
+    <masterLabel>Kindergarten Search</masterLabel>
+</GenAiFunction>

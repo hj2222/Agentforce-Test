@@ -1,0 +1,34 @@
+<template>
+    <lightning-card title="유치원 검색" icon-name="standard:location">
+        <div class="slds-var-p-horizontal_medium slds-var-p-bottom_medium">
+            <lightning-combobox
+                name="sidoCode"
+                label="시도"
+                value={sidoCode}
+                options={sidoOptions}
+                placeholder="시도를 선택하세요"
+                onchange={handleSidoChange}
+                disabled={readOnly}
+            ></lightning-combobox>
+            <div class="slds-var-m-top_small">
+                <lightning-combobox
+                    name="sggCode"
+                    label="시군구"
+                    value={sggCode}
+                    options={filteredSggOptions}
+                    placeholder="시군구를 선택하세요"
+                    onchange={handleSggChange}
+                    disabled={readOnly}
+                ></lightning-combobox>
+            </div>
+            <div class="slds-var-m-top_medium">
+                <lightning-button
+                    label="Search"
+                    variant="brand"
+                    onclick={handleSearch}
+                    disabled={readOnly}
+                ></lightning-button>
+            </div>
+        </div>
+    </lightning-card>
+</template>

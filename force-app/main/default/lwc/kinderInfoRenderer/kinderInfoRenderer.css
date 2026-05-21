@@ -1,0 +1,75 @@
+.spinner-wrap {
+    position: relative;
+    margin-top: 16px;
+}
+
+.loading-overlay {
+    position: relative;
+    height: 160px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(93, 110, 201, 1);
+    border-radius: 4px;
+}
+
+.agentforce-loader {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.agentforce-icon {
+    --slds-c-icon-color-foreground: #ffffff;
+    --slds-c-icon-color-background: transparent;
+    animation: agent-spin 1.2s ease-in-out infinite;
+}
+
+.agentforce-loader-text {
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: bold;
+    text-align: center;
+    letter-spacing: 0.08em;
+    display: inline-block;
+    margin-left: 23px;
+}
+
+.agentforce-dots::after {
+    content: "";
+    display: inline-block;
+    width: 1.5em;
+    text-align: left;
+    animation: thinking-dots 1.2s steps(4, end) infinite;
+}
+
+@keyframes agent-spin {
+    from {
+        transform: scale(0.85) rotate(0deg);
+    }
+    to {
+        transform: scale(0.85) rotate(360deg);
+    }
+}
+
+@keyframes thinking-dots {
+    0%   { content: ""; }
+    25%  { content: "."; }
+    50%  { content: ".."; }
+    75%  { content: "..."; }
+    100% { content: ""; }
+}
+
+.data-table {
+    border: 1px solid rgb(128, 128, 128);
+    height: 300px;
+    overflow-y: auto;
+}
+
+.map-wrapper {
+    margin-top: 16px;
+    height: 400px;
+    width: 100%;
+}

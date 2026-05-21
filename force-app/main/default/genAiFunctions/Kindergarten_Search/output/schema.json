@@ -1,0 +1,15 @@
+{
+    "unevaluatedProperties": false,
+    "properties": {
+        "kinder_params": {
+            "title": "kinder_params",
+            "description": "The kindergarten search parameters to pass to the UI for user-triggered search",
+            "lightning:type": "c__kinderParams",
+            "lightning:isPII": false,
+            "copilotAction:isDisplayable": true,
+            "copilotAction:isUsedByPlanner": true,
+            "copilotAction:useHydratedPrompt": false
+        }
+    },
+    "lightning:type": "lightning__objectType"
+}

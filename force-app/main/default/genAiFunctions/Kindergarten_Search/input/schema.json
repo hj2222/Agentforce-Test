@@ -1,0 +1,21 @@
+{
+    "required": ["sidoCode", "sggCode"],
+    "unevaluatedProperties": false,
+    "properties": {
+        "sidoCode": {
+            "title": "sidoCode",
+            "description": "시도 코드 (e.g. 11 for 서울특별시, 26 for 부산광역시, 41 for 경기도)",
+            "lightning:type": "lightning__textType",
+            "lightning:isPII": false,
+            "copilotAction:isUserInput": true
+        },
+        "sggCode": {
+            "title": "sggCode",
+            "description": "시군구 코드 (e.g. 11140 for 중구, 11680 for 강남구). Must start with the sidoCode.",
+            "lightning:type": "lightning__textType",
+            "lightning:isPII": false,
+            "copilotAction:isUserInput": true
+        }
+    },
+    "lightning:type": "lightning__objectType"
+}

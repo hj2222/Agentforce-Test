@@ -1,0 +1,87 @@
+<template>
+    <lightning-card title="유치원 검색" icon-name="standard:location">
+        <div class="slds-var-p-horizontal_medium slds-var-p-bottom_medium">
+
+            <!-- 폼 영역 (항상 표시) -->
+            <lightning-combobox
+                name="sidoCode"
+                label="시도"
+                value={sidoCode}
+                options={sidoOptions}
+                placeholder="시도를 선택하세요"
+                onchange={handleSidoChange}
+            ></lightning-combobox>
+            <div class="slds-var-m-top_small">
+                <lightning-combobox
+                    name="sggCode"
+                    label="시군구"
+                    value={sggCode}
+                    options={filteredSggOptions}
+                    placeholder="시군구를 선택하세요"
+                    onchange={handleSggChange}
+                ></lightning-combobox>
+            </div>
+            <div class="slds-var-m-top_medium">
+                <lightning-button
+                    label="Search"
+                    variant="brand"
+                    onclick={handleSearch}
+                    disabled={isLoading}
+                ></lightning-button>
+            </div>
+
+            <!-- 로딩 -->
+            <template if:true={isLoading}>
+                <div class="spinner-wrap">
+                    <div class="loading-overlay">
+                        <div class="agentforce-loader">
+                            <lightning-icon
+                                class="agentforce-icon"
+                                icon-name="utility:einstein"
+                                size="large"
+                            ></lightning-icon>
+                            <span class="agentforce-loader-text">
+                                Searching<span class="agentforce-dots"></span>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </template>
+
+            <!-- 결과 영역 -->
+            <template if:true={hasResults}>
+                <div class="slds-var-m-top_medium">
+                    <p class="slds-text-body_small slds-var-m-bottom_small">
+                        총 <strong>{count}</strong>개의 유치원을 찾았습니다.
+                    </p>
+                    <div class="data-table">
+                        <lightning-datatable
+                            key-field="key"
+                            data={kinderItems}
+                            columns={columns}
+                            show-row-number-column
+                            hide-checkbox-column
+                        ></lightning-datatable>
+                    </div>
+                    <div class="map-wrapper">
+                        <lightning-map
+                            map-markers={mapMarkers}
+                            options={mapOptions}
+                            list-view="hidden"
+                        ></lightning-map>
+                    </div>
+                </div>
+            </template>
+
+            <!-- 결과 없음 -->
+            <template if:true={showNoResults}>
+                <div class="slds-var-m-top_medium">
+                    <p class="slds-text-body_regular slds-text-color_weak">
+                        검색 결과가 없습니다.
+                    </p>
+                </div>
+            </template>
+
+        </div>
+    </lightning-card>
+</template>
